@@ -1,0 +1,461 @@
+/*
+ * sistema.css - complementos do backend PHP.
+ * Carregado DEPOIS do CSS de cada página. Não altera nenhum estilo original:
+ * só define classes novas (avisos, reservas, ações das tabelas, capa vazia...).
+ * Cores e fontes seguem a identidade do site (vinho #741414, creme #fffaf4, dourado #d88917).
+ */
+
+/* ---------- Avisos (sucesso / erro) ---------- */
+.alertas-sistema {
+    position: fixed;
+    top: 92px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    width: min(560px, calc(100% - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alerta-sistema {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #f4dddd;
+    background: #fff;
+    color: #321313;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    box-shadow: 0 14px 34px rgba(50, 19, 19, .18);
+}
+
+.alerta-sistema i {
+    margin-top: 2px;
+    font-size: 16px;
+}
+
+.alerta-sistema span {
+    flex: 1;
+}
+
+.alerta-sistema button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .6;
+}
+
+.alerta-sistema button:hover {
+    opacity: 1;
+}
+
+.alerta-erro {
+    background: #fff4f2;
+    border-color: #e8b9b3;
+    color: #741414;
+}
+
+.alerta-sucesso {
+    background: #eef8f0;
+    border-color: #bfdcc5;
+    color: #2f6b3b;
+}
+
+/* Mensagem de erro dentro de formulários (entrar, criar conta, trocar senha...) */
+.form-erro {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff4f2;
+    border: 1px solid #e8b9b3;
+    color: #741414;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-erro ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.form-info {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff3df;
+    border: 1px solid #f0e1cd;
+    color: #6a4a12;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ---------- Capa de livro sem imagem ---------- */
+.capa-vazia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #741414, #541919);
+    color: #fff0dc;
+    border-radius: 12px;
+}
+
+.capa-vazia i {
+    font-size: 30px;
+    opacity: .85;
+}
+
+/* ---------- Reservas (painel do aluno) ---------- */
+.secao-reservas {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 40px 50px;
+    font-family: "DM Sans", sans-serif;
+}
+
+.secao-reservas h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    color: #321313;
+    margin: 0 0 6px;
+}
+
+.secao-reservas > p {
+    margin: 0 0 20px;
+    color: #806d56;
+    font-size: 14px;
+}
+
+.reservas-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.reserva-card {
+    display: flex;
+    gap: 14px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #eee2d7;
+    border-radius: 17px;
+    box-shadow: 0 6px 20px rgba(70, 40, 30, .04);
+}
+
+.reserva-card img,
+.reserva-card .capa-vazia {
+    width: 70px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.reserva-card h3 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    color: #321313;
+}
+
+.reserva-card p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #806d56;
+}
+
+.reserva-card .linha-info {
+    font-size: 12px;
+    color: #541919;
+    margin: 0 0 3px;
+}
+
+.reserva-card form {
+    margin-top: 10px;
+}
+
+.etiqueta-reserva {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 15px;
+    background: #fff3df;
+    color: #a45b18;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* ---------- Botões pequenos (cancelar, retirar...) ---------- */
+.botao-pequeno {
+    height: 31px;
+    padding: 0 12px;
+    border: 1px solid #741414;
+    border-radius: 18px;
+    background: transparent;
+    color: #741414;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.botao-pequeno:hover {
+    background: #741414;
+    color: #fff;
+}
+
+.botao-pequeno.cheio {
+    background: #741414;
+    color: #fff;
+}
+
+.botao-pequeno.cheio:hover {
+    background: #541919;
+}
+
+.botao-pequeno.neutro {
+    border-color: #ccb9b9;
+    color: #806d56;
+}
+
+.botao-pequeno.neutro:hover {
+    background: #806d56;
+    border-color: #806d56;
+    color: #fff;
+}
+
+.acoes-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.acoes-linha form {
+    margin: 0;
+}
+
+/* ---------- Status extra ---------- */
+.status.aguardando,
+.status-aguardando {
+    background: #fff3df;
+    color: #a45b18;
+}
+
+/* ---------- Seções novas das telas do administrador ---------- */
+.bloco-reservas {
+    margin-top: 28px;
+}
+
+.vazio-tabela {
+    padding: 28px 25px;
+    text-align: center;
+    color: #806d56;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+.filtro-ativo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 6px 12px;
+    border-radius: 18px;
+    background: #fff3df;
+    color: #6a4a12;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+}
+
+.filtro-ativo a {
+    color: #741414;
+    font-weight: 700;
+}
+
+/* ---------- Seleção de capa (cadastrar / editar livro) ---------- */
+.campo-capa {
+    display: grid;
+    gap: 10px;
+}
+
+.campo-capa select,
+.campo-capa input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd4ca;
+    border-radius: 12px;
+    background: #fff;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    color: #321313;
+    box-sizing: border-box;
+}
+
+.campo-capa small {
+    color: #806d56;
+    font-size: 11px;
+}
+
+/* ---------- Pequenos utilitários ---------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .secao-reservas {
+        padding: 10px 20px 40px;
+    }
+
+    .alertas-sistema {
+        top: 80px;
+    }
+}
+
+/* ---------- Capa vazia dentro dos layouts originais ---------- */
+.livro-card > .capa-vazia {
+    width: 92px;
+    min-width: 92px;
+    height: 132px;
+    border-radius: 9px;
+}
+
+.capa-livro .capa-vazia,
+.capa .capa-vazia {
+    width: 100%;
+    height: 100%;
+    min-height: 140px;
+    border-radius: 0;
+}
+
+.status.devolvido {
+    color: #666080;
+}
+
+/* ---------- Tela de reserva ---------- */
+.dica-campo {
+    display: block;
+    margin-top: 6px;
+    color: #806d56;
+    font-size: 11px;
+    font-family: "DM Sans", sans-serif;
+}
+
+.disponibilidade.indisponivel {
+    color: #b22e2e;
+}
+
+.aviso-reserva {
+    margin: 10px 0 0;
+    padding: 18px;
+    border-radius: 14px;
+    background: #fff3df;
+    border: 1px solid #f0e1cd;
+    color: #6a4a12;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.aviso-reserva a {
+    color: #741414;
+    font-weight: 700;
+}
+
+.aviso-limite {
+    margin: 0 0 18px;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.table-footer .pagination button {
+    cursor: pointer;
+}
+
+/* ---------- Tela de empréstimos: select no padrão dos inputs + reservas ---------- */
+.novo-emprestimo .input select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    color: #333;
+}
+
+.linha-emprestimo form,
+.acoes-linha form,
+.actions form {
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.devolvido-status {
+    background: #eceaf3;
+    color: #666080;
+}
+
+@media (min-width: 751px) {
+    .bloco-reservas .tabela-cabecalho,
+    .bloco-reservas .linha-emprestimo {
+        grid-template-columns: 1.3fr 1.4fr .9fr .9fr .9fr 1.7fr;
+    }
+}
+
+/* ---------- Tela de usuários: coluna de ação ---------- */
+@media (min-width: 751px) {
+    .usuarios-box .tabela-cabecalho,
+    .usuarios-box .linha-usuario {
+        grid-template-columns: 1.35fr 1.5fr .95fr .95fr .85fr .7fr;
+    }
+}
+
+.etiqueta-inativo {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #eceaf3;
+    color: #666080;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* ---------- Tabela de reservas do administrador ---------- */
+.tabela-reservas .tabela-cabecalho,
+.tabela-reservas .linha-emprestimo {
+    grid-template-columns: 1.4fr 1.5fr 1fr 1fr .8fr 1.7fr;
+}
+
+.linha-emprestimo > form {
+    margin: 0;
+}
+
+/* ---------- Tabela de usuários com coluna de ação ---------- */
+.tabela-usuarios .tabela-cabecalho,
+.tabela-usuarios .linha-usuario {
+    grid-template-columns: 1.35fr 1.5fr .95fr .95fr .85fr .5fr;
+}

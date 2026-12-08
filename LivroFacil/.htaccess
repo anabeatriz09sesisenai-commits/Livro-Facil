@@ -1,0 +1,5 @@
+# Não listar pastas e não permitir baixar o banco/documentação pelo navegador.
+Options -Indexes
+<FilesMatch "\.(sql|md)$">
+    Require all denied
+</FilesMatch>
